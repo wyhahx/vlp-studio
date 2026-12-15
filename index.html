@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>LUVA Studio — сайты для малого бизнеса за 2 дня</title>
+<meta name="description" content="LUVA Studio · Красноярск. Сайты для малого бизнеса: 15 000 ₽, 2 дня, без предоплаты. Примеры: натяжные потолки, ремонт квартир, клининг, барбершоп, ателье.">
+<meta property="og:title" content="LUVA Studio — сайты для малого бизнеса за 2 дня">
+<meta property="og:description" content="Сайт с услугами, ценами и заявкой за 2 дня — 15 000 ₽. Без предоплаты.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;700&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" href="lenis.min.js" as="script">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<!-- ===== КОСМИЧЕСКИЙ ФОН: путешествие по планетам ===== -->
+<div class="space" aria-hidden="true">
+  <canvas id="spaceBg"></canvas>
+</div>
+<canvas id="heroWave" aria-hidden="true"></canvas>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="anchor-overlay" id="anchorOverlay" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div class="cur-dot" id="curDot" aria-hidden="true"></div>
+
+<header class="header" id="header">
+  <a class="brand" href="#top">LUVA<span>.</span></a>
+  <nav class="nav">
+    <a href="#services">Услуги</a>
+    <a href="#works">Работы</a>
+    <a href="#movement">Что получаете</a>
+    <a href="#principles">Принципы</a>
+    <a href="#contact">Контакт</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav class="mobile-menu__nav">
+    <a href="#services"><span>01</span>Услуги</a>
+    <a href="#works"><span>02</span>Работы</a>
+    <a href="#movement"><span>03</span>Что получаете</a>
+    <a href="#principles"><span>04</span>Принципы</a>
+    <a href="#contact"><span>05</span>Контакт</a>
+  </nav>
+  <p class="mobile-menu__foot">LUVA · Красноярск · 2026</p>
+</div>
+
+<main id="main">
+
+  <!-- ГЕРОЙ: LUVA по центру на космическом фоне -->
+  <section class="hero" id="top" aria-label="LUVA — студия сайтов, Красноярск">
+    <div class="hero__pin">
+      <canvas id="heroWave" aria-hidden="true"></canvas>
+      <div class="hero__aura" aria-hidden="true"></div>
+      <canvas id="heroComet" aria-hidden="true"></canvas>
+
+      <div class="hero__inner" id="heroInner">
+        <h1 class="sr-only">LUVA — студия сайтов для малого бизнеса, Красноярск</h1>
+        <p class="hero__eyebrow" id="eyebrow">Студия сайтов · Красноярск</p>
+
+        <div class="hero__stage">
+          <div class="hero__letters" id="heroLetters" aria-label="LUVA">
+            <i data-c="l"><img src="img/hero/luva-l.png" alt="" width="196" height="391" draggable="false"></i><i data-c="a1"><img src="img/hero/luva-u.png" alt="" width="239" height="391" draggable="false"></i><i data-c="v"><img src="img/hero/luva-v.png" alt="" width="242" height="391" draggable="false"></i><i data-c="a2"><img src="img/hero/luva-a.png" alt="" width="259" height="391" draggable="false"></i>
+          </div>
+          <p class="hero__sub">сайты для малого бизнеса · за 2 дня</p>
+        </div>
+
+        <div class="hero__desc" id="heroDesc">
+          <p class="hero__lead">Сайт с услугами, ценами и заявкой — чтобы клиент с телефона сразу мог вам позвонить или написать.</p>
+          <p class="hero__offer"><b>15 000 ₽</b><span>2 дня</span><span>без предоплаты</span></p>
+          <div class="hero__actions">
+            <a class="magnet" href="#works" data-magnet>Посмотреть работы</a>
+            <a class="magnet magnet--ghost" href="#contact" data-magnet>Обсудить сайт</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" id="cue" aria-hidden="true"><i></i><span>Scroll</span></div>
+    </div>
+  </section>
+
+  <!-- МАНИФЕСТ -->
+  <section class="manifest" id="manifest" aria-label="Философия">
+    <div class="manifest__pin">
+      <div class="manifest__stack">
+        <div class="mghost" id="mg0" aria-hidden="true">ВИЖУ</div>
+        <div class="mghost" id="mg1" aria-hidden="true">СТРОЮ</div>
+        <div class="mghost" id="mg2" aria-hidden="true">ПОЛУЧАЮ</div>
+        <div class="mword" id="mw0">ВИЖУ</div>
+        <div class="mword" id="mw1">СТРОЮ</div>
+        <div class="mword" id="mw2">ПОЛУЧАЮ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section class="section" id="services" data-wipe>
+    <p class="tag">Цена и что входит</p>
+    <h2 class="h-section" data-split="chars">Сайт за 15 000 ₽</h2>
+    <p class="svc-lead">Одна цена: <b>15 000 ₽</b> · <b>2 дня</b> · <b>без предоплаты</b>. Сначала делаем и показываем — платите, когда посмотрите.</p>
+    <div class="services__grid services__grid--four">
+      <article class="svc" data-shift="l">
+        <span class="svc__n">01 / Текст</span>
+        <h3>Структура и копирайт</h3>
+        <p>Разбираем, что вы продаёте, и пишем текст: услуги, цены, ответы на частые вопросы. Простыми словами, без «широкого спектра услуг».</p>
+      </article>
+      <article class="svc" data-shift="r">
+        <span class="svc__n">02 / Дизайн</span>
+        <h3>Страница и вёрстка</h3>
+        <p>Дизайн под ваш бизнес и вёрстка, которая нормально открывается с телефона: ничего не разъезжается, цены и кнопка звонка на виду.</p>
+      </article>
+      <article class="svc" data-shift="l">
+        <span class="svc__n">03 / Запуск</span>
+        <h3>Публикация и ссылка</h3>
+        <p>Выкладываем сайт в интернет и присылаем готовую ссылку. Её можно сразу отправить клиенту или поставить в шапку профиля.</p>
+      </article>
+      <article class="svc" data-shift="r">
+        <span class="svc__n">04 / Ваше</span>
+        <h3>Исходник и правки</h3>
+        <p>Отдаём исходник: цены и тексты сможете менять сами. Правки в процессе включены — правим, пока не станет вашим.</p>
+      </article>
+    </div>
+    <p class="svc-note">Фото — ваши: подскажем, как снять на телефон, и обработаем. Домен и хостинг оформляются на вас и оплачиваются по тарифу — поможем подключить.</p>
+  </section>
+
+  <div class="section-boundary" aria-hidden="true"></div>
+
+  <!-- РАБОТЫ -->
+  <section class="section" id="works" data-wipe="alt">
+    <div class="works__head">
+      <div>
+        <p class="tag">Портфолио · избранное</p>
+        <h2 class="h-section" data-split="chars" style="margin-bottom:0">Лучшие работы</h2>
+      </div>
+      <p class="works__count">6 избранных · 9 в архиве</p>
+    </div>
+        <div class="cases cases--best" id="cases">
+      <a class="case" href="https://wyhahx.github.io/potolki/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Натяжные потолки</span>
+        <div><h3>ПОТОЛОК35</h3><p>Цены за м², расчёт стоимости, примеры работ и запись на бесплатный замер.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+      <a class="case" href="https://wyhahx.github.io/stroybaza/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Ремонт квартир</span>
+        <div><h3>Стройбаза</h3><p>Ремонт под ключ: смета до начала работ, фиксированная цена в договоре, гарантия 3 года и фотоотчёт каждую неделю.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+      <a class="case" href="https://wyhahx.github.io/barbershop-demo/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Барбершоп</span>
+        <div><h3>Wagner Cut</h3><p>Тёмная кинетическая вёрстка, услуги с ценами, запись без переписки.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+      <a class="case" href="https://wyhahx.github.io/crystal-cleaning/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Клининг</span>
+        <div><h3>Crystal Cleaning</h3><p>Асимметричный герой, калькулятор по площади, стеклянная подложка.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+      <a class="case" href="https://wyhahx.github.io/atelier-demo/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Ателье</span>
+        <div><h3>Линия</h3><p>Журнальный разворот, крупная антиква, цены на пошив и подгонку.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+      <a class="case" href="https://wyhahx.github.io/dizayn-proekt/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Дизайн-проект</span>
+        <div><h3>Квартира 68 м²</h3><p>Сцены комнат меняются при прокрутке: спальня, кухня, прихожая, детская, ванная. Тёмная палитра и крупная антиква.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+    </div>
+
+    <details class="cases-more" id="more-cases">
+      <summary>Остальные демо · 9 работ</summary>
+      <div class="cases cases--more">
+        <a class="case" href="https://wyhahx.github.io/furniture-demo/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Мебель</span>
+        <div><h3>Дуб</h3><p>Модульный каталог, сроки и цены, расчёт по фото комнаты.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+        <a class="case" href="https://wyhahx.github.io/flowers-demo/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Цветы</span>
+        <div><h3>Флёр</h3><p>Тихий минимализм, ботаническая графика вместо стоковых фото.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+        <a class="case" href="https://wyhahx.github.io/stezhok/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Автоателье</span>
+        <div><h3>Стёжок</h3><p>Перетяжка салона: услуги, работы, запись. Тёмный плакатный стиль.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+        <a class="case" href="https://wyhahx.github.io/magenta-demo/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Печати</span>
+        <div><h3>Маджента</h3><p>Вращающийся оттиск печати, услуги по эскизу и оттиску, форма заявки.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+        <a class="case" href="https://wyhahx.github.io/kids-2/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Дети</span>
+        <div><h3>Умка</h3><p>Мятная палитра, расписание занятий, спокойный тон без мультяшности.</p></div>
+        <span class="case__arrow">Открыть →</span>
+      </a>
+              <a class="case" href="https://wyhahx.github.io/cafe-demo/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Кофейня</span>
+        <div><h3>Двенадцать</h3><p>Меню-борд, часы работы, зерно в пачках. Всё, что спрашивают.</p></div>
+        <span class="case__arrow">Открыть →</span>
+        </a>
+              <a class="case" href="https://wyhahx.github.io/auto-demo/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Автосервис</span>
+        <div><h3>ГАРАЖ 24</h3><p>ТО, диагностика, тормоза, шиномонтаж. Цены понятны до начала работ.</p></div>
+        <span class="case__arrow">Открыть →</span>
+        </a>
+              <a class="case" href="https://wyhahx.github.io/monada/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Салон красоты</span>
+        <div><h3>MONADA</h3><p>Стрижки, окрашивание, уходы и маникюр — услуги с ценами и запись.</p></div>
+        <span class="case__arrow">Открыть →</span>
+        </a>
+              <a class="case" href="https://wyhahx.github.io/ova-nail/" target="_blank" rel="noopener">
+        <span class="case__glow" aria-hidden="true"></span>
+        <span class="case__niche">Маникюр</span>
+        <div><h3>ОВА</h3><p>Маникюр, педикюр и брови: аккуратная форма, стойкое покрытие, цены. Спокойный минимализм без блёсток.</p></div>
+        <span class="case__arrow">Открыть →</span>
+        </a>
+      </div>
+    </details>
+
+</section>
+
+  <!-- ЧТО ПОЛУЧАЕТЕ -->
+  <section class="movement" id="movement" aria-label="Что вы получаете">
+    <div class="movement__pin">
+      <div class="movement__inner">
+        <blockquote class="mq" aria-label="Сайт, на который заходят с телефона, сразу отвечает: что вы делаете, сколько стоит и как записаться.">«Сайт, на который заходят с телефона, сразу отвечает: что вы делаете, сколько стоит и как записаться.»</blockquote>
+        <blockquote class="mq" aria-label="Сначала показываем готовый сайт — потом вы решаете. Без предоплаты.">«Сначала показываем готовый сайт — потом вы решаете. Без предоплаты.»</blockquote>
+        <blockquote class="mq" aria-label="15 000 рублей и 2 дня. Цена известна заранее, без «от» и звёздочек.">«15 000 ₽ и 2 дня. Цена известна заранее, без „от“ и звёздочек.»</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦИФРЫ -->
+  <section class="figures" id="figures" aria-label="Цифры">
+    <div class="fig" data-shift="l"><div class="fig__row"><span class="fig__val"><em>40+</em> сайтов</span><span class="fig__label">для малого бизнеса: от потолков и ремонта до барбершопа и кофейни — откройте любой</span></div></div>
+    <div class="fig" data-shift="r"><div class="fig__row"><span class="fig__val"><em>2</em> дня</span><span class="fig__label">от первого разговора до живой ссылки</span></div></div>
+    <div class="fig" data-shift="l"><div class="fig__row"><span class="fig__val"><em>15 000 ₽</em></span><span class="fig__label">цена известна заранее, без «от» и звёздочек</span></div></div>
+  </section>
+
+  <!-- ПРИНЦИПЫ -->
+  <section class="section" id="principles" data-wipe>
+    <p class="tag">Принципы</p>
+    <h2 class="h-section" data-split="chars">Как работаем</h2>
+    <div class="principles">
+      <div class="pr" data-shift="l"><span class="pr__n" aria-hidden="true">01</span><div><h3>Цена сразу</h3><p>Вы узнаёте стоимость до того, как что-то решите. Никаких «зависит от задачи» и счетов задним числом.</p></div></div>
+      <div class="pr" data-shift="r"><span class="pr__n" aria-hidden="true">02</span><div><h3>Показываем, а не обещаем</h3><p>Первую версию вы видите через день. Не нравится — правим, пока не станет вашим.</p></div></div>
+      <div class="pr" data-shift="l"><span class="pr__n" aria-hidden="true">03</span><div><h3>Одна страница, без мусора</h3><p>Клиенту не нужен каталог из двадцати разделов. Нужны ответы на три вопроса: кто вы, сколько стоит, как записаться.</p></div></div>
+      <div class="pr" data-shift="r"><span class="pr__n" aria-hidden="true">04</span><div><h3>Работает с телефона</h3><p>Проверяем на экранах, где живёт большинство посетителей. Медленная страница на 3G — это потерянный клиент.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="finale" id="contact">
+    <div>
+      <p class="tag">Контакт</p>
+      <h2 class="h-display" data-split="chars">Расскажите про бизнес</h2>
+      <div class="finale__actions">
+        <a class="magnet" href="https://t.me/IScrooge" target="_blank" rel="noopener" data-magnet>Telegram</a>
+        <a class="magnet magnet--ghost" href="https://vk.ru/dxoxoxoxo" target="_blank" rel="noopener" data-magnet>ВКонтакте</a>
+      </div>
+
+      <div class="ceo-row">
+        <div class="ceo">
+          <div class="ceo__mark" aria-hidden="true">
+            <span>LUVA</span>
+            <i></i>
+          </div>
+          <div class="ceo__body">
+            <span class="ceo__role">Основатель · LUVA Studio</span>
+            <strong class="ceo__name">Тимофей</strong>
+            <span class="ceo__hint">Пишу сайты сам и отвечаю сам. Обычно в течение часа.</span>
+            <div class="ceo__links">
+              <a href="https://t.me/IScrooge" target="_blank" rel="noopener">Telegram <b>@IScrooge</b></a>
+              <a href="https://vk.ru/dxoxoxoxo" target="_blank" rel="noopener">ВКонтакте <b>dxoxoxoxo</b></a>
+              <a href="https://max.ru/u/f9LHodD0cOLpW0nyk4DoznYEAWaI_S0lQt4NXdkxhe-nXxVHyChp10l8eHY" target="_blank" rel="noopener">MAX <b>профиль</b></a>
+              <a href="https://wa.me/79135100623" target="_blank" rel="noopener">WhatsApp <b>+7 913 510-06-23</b></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ceo ceo--manager">
+          <div class="ceo__mark" aria-hidden="true">
+            <span>LUVA</span>
+            <i></i>
+          </div>
+          <div class="ceo__body">
+            <span class="ceo__role">Менеджер · LUVA Studio</span>
+            <strong class="ceo__name">Арсений</strong>
+            <span class="ceo__hint">Всегда на связи: отвечаю в мессенджерах и на звонки, помогу с заявкой и деталями проекта.</span>
+            <div class="ceo__links">
+              <a href="https://wa.me/79233735974" target="_blank" rel="noopener">WhatsApp <b>+7 923 373-59-74</b></a>
+              <a href="tel:+79233735974">Позвонить <b>+7 923 373-59-74</b></a>
+              <a href="https://vk.ru/gsgbrawler" target="_blank" rel="noopener">ВКонтакте <b>gsgbrawler</b></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>LUVA · студия сайтов</span>
+  <span>Красноярск · 2026</span>
+</footer>
+
+<script>
+if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+window.scrollTo(0, 0);
+document.documentElement.classList.remove('no-js');
+</script>
+<script src="lenis.min.js"></script>
+<script src="js/split.js"></script>
+<script src="js/background.js"></script>
+<script src="js/transitions.js"></script>
+<script src="js/movement.js"></script>
+<script src="js/space.js"></script>
+<script src="js/comet.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var reduce = false;
+  var mobile = window.matchMedia('(max-width: 820px)').matches;
+  var coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  /* ---------- LENIS ---------- */
+  var lenis = null;
+  if (typeof Lenis !== 'undefined' && !mobile) {
+    lenis = new Lenis({
+      duration: reduce ? 0.4 : 1.15,
+      easing: reduce
+        ? function (t) { return t; }
+        : function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+      wheelMultiplier: reduce ? 0.85 : 1,
+      touchMultiplier: 1.5,
+      syncTouch: false
+    });
+    window.lenisInstance = lenis;
+    lenis.on('scroll', function () { schedule(); });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
+
+  /* ---------- HERO INTRO ---------- */
+  var letters = document.querySelectorAll('#heroLetters i');
+  var eyebrowEl = document.getElementById('eyebrow');
+  var heroDescEl = document.getElementById('heroDesc');
+  var cueEl = document.getElementById('cue');
+  function finishHeroIntro() {
+    heroDescEl.classList.add('on');
+    cueEl.classList.add('on');
+  }
+  setTimeout(function () { eyebrowEl.classList.add('on'); }, 120);
+  var cometStarted = false;
+  if (window.HeroComet && window.HeroComet.init) {
+    cometStarted = window.HeroComet.init({ onDone: finishHeroIntro });
+  }
+  if (!cometStarted) {
+    letters.forEach(function (el, i) {
+      setTimeout(function () { el.classList.add('on'); }, 260 + i * 190);
+    });
+    setTimeout(finishHeroIntro, 1250);
+  }
+
+  /* ---------- 3D-НАКЛОН LUVA ЗА МЫШЬЮ ---------- */
+  var heroLetters = document.getElementById('heroLetters');
+  var tiltOn = heroLetters && !mobile && !coarse;
+  var tiltTX = 0, tiltTY = 0, tiltX = 0, tiltY = 0;
+  if (tiltOn) {
+    window.addEventListener('mousemove', function (e) {
+      tiltTY = (e.clientX / window.innerWidth - 0.5) * 14;
+      tiltTX = -(e.clientY / window.innerHeight - 0.5) * 10;
+    }, { passive: true });
+  }
+
+  /* ---------- ИНИЦИАЛИЗАЦИЯ МОДУЛЕЙ ---------- */
+  if (window.Transitions) Transitions.init();
+  if (window.Movement) Movement.init();
+  if (window.Space) Space.init();
+
+  /* ---------- ОБЩЕЕ СОСТОЯНИЕ ---------- */
+  var progress = document.getElementById('progress');
+  var header = document.getElementById('header');
+  var heroInner = document.getElementById('heroInner');
+  var lastY = 0;
+
+  function setProgress(y) {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+  }
+
+  function setHeader(y) {
+    if (y > lastY && y > 200) header.classList.add('is-hidden');
+    else header.classList.remove('is-hidden');
+    lastY = y;
+  }
+
+  var heroSection = document.querySelector('.hero');
+  var heroAway = false;
+  function updateHero(y, vh) {
+    if (reduce) return;
+
+    if (window.Space) Space.setScroll(y);
+
+    var away = y > vh * 1.15;
+    if (heroSection && away !== heroAway) {
+      heroAway = away;
+      heroSection.classList.toggle('is-away', away);
+    }
+
+    if (!mobile && y < vh * 1.2) {
+      var fade = Math.max(0, 1 - y / (vh * 0.85));
+      heroInner.style.opacity = String(fade);
+    }
+  }
+
+  /* ---------- ЕДИНЫЙ RAF ---------- */
+  var needsFrame = false;
+  function update(now) {
+    needsFrame = false;
+    var y = window.scrollY;
+    var vh = window.innerHeight;
+
+    setProgress(y);
+    setHeader(y);
+    updateHero(y, vh);
+
+    if (tiltOn) {
+      tiltX += (tiltTX - tiltX) * 0.08;
+      tiltY += (tiltTY - tiltY) * 0.08;
+      heroLetters.style.transform = 'rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
+    }
+
+    if (window.Transitions) Transitions.step(y, vh);
+    if (window.Movement) Movement.step(y);
+  }
+
+  function schedule() {
+    if (needsFrame) return;
+    needsFrame = true;
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  var resizeTimer = null;
+  var lastVW = window.innerWidth, lastVH = window.innerHeight;
+  window.addEventListener('resize', function () {
+    schedule();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      var nw = window.innerWidth, nh = window.innerHeight;
+      /* на телефоне адресная строка меняет только высоту — ничего не пересчитываем */
+      if (mobile && nw === lastVW && Math.abs(nh - lastVH) < 160) { lastVH = nh; return; }
+      lastVW = nw; lastVH = nh;
+      if (window.Movement) Movement.cache();
+      if (window.Space) Space.refresh();
+      if (window.particlesResize) window.particlesResize();
+    }, 200);
+  }, { passive: true });
+
+  /* постоянный такт для синусоид фона — на десктопе; на телефоне обновляемся по скроллу */
+  if (!reduce && !mobile) {
+    (function tick() {
+      requestAnimationFrame(tick);
+      if (needsFrame) return;
+      needsFrame = true;
+      requestAnimationFrame(update);
+    })();
+  } else {
+    schedule();
+  }
+
+  /* ---------- БУРГЕР-МЕНЮ ---------- */
+  (function () {
+    var burger = document.getElementById('burger');
+    var menu = document.getElementById('mobileMenu');
+    if (!burger || !menu) return;
+
+    var open = false;
+
+    function setMenu(state) {
+      open = state;
+      burger.classList.toggle('is-open', state);
+      menu.classList.toggle('is-open', state);
+      burger.setAttribute('aria-expanded', state ? 'true' : 'false');
+      burger.setAttribute('aria-label', state ? 'Закрыть меню' : 'Открыть меню');
+      menu.setAttribute('aria-hidden', state ? 'false' : 'true');
+      document.body.classList.toggle('menu-locked', state);
+      if (window.lenisInstance) {
+        if (state) window.lenisInstance.stop(); else window.lenisInstance.start();
+      }
+    }
+
+    burger.addEventListener('click', function () { setMenu(!open); });
+
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var href = a.getAttribute('href');
+        var target = href ? document.querySelector(href) : null;
+        setMenu(false);
+        if (!target) return;
+        e.preventDefault();
+        setTimeout(function () {
+          var top = target.getBoundingClientRect().top + window.pageYOffset - 10;
+          try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+          catch (err) { window.scrollTo(0, top); }
+        }, 240);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && open) setMenu(false);
+    });
+
+    /* при переходе на десктоп меню закрываем */
+    window.addEventListener('resize', function () {
+      if (open && window.innerWidth > 760) setMenu(false);
+    }, { passive: true });
+  })();
+
+  /* ---------- КУРСОР ---------- */
+  if (!coarse && !reduce) {
+    var cur = document.getElementById('cur');
+    var dot = document.getElementById('curDot');
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    var cx = mx, cy = my;
+
+    document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+    (function follow() {
+      cx += (mx - cx) * 0.16;
+      cy += (my - cy) * 0.16;
+      cur.style.transform = 'translate(' + (cx - 19) + 'px,' + (cy - 19) + 'px)';
+      dot.style.transform = 'translate(' + (mx - 2) + 'px,' + (my - 2) + 'px)';
+      requestAnimationFrame(follow);
+    })();
+
+    document.querySelectorAll('a, button, .case, .magnet, .svc').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { cur.classList.add('is-hover'); });
+      el.addEventListener('mouseleave', function () { cur.classList.remove('is-hover'); });
+    });
+  }
+
+  /* ---------- МАГНИТ ---------- */
+  if (!coarse && !reduce) {
+    document.querySelectorAll('[data-magnet]').forEach(function (el) {
+      var strength = 0.28;
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) * strength;
+        var y = (e.clientY - r.top - r.height / 2) * strength;
+        el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      });
+      el.addEventListener('mouseenter', function () { el.style.transition = 'transform .12s ease'; });
+      el.addEventListener('mouseleave', function () {
+        el.style.transition = 'transform .5s cubic-bezier(.2,.7,.3,1)';
+        el.style.transform = 'translate(0,0)';
+      });
+    });
+  }
+
+  /* ---------- СВЕЧЕНИЕ КАРТОЧЕК ---------- */
+  if (!coarse) {
+    document.querySelectorAll('.case').forEach(function (card) {
+      var glow = card.querySelector('.case__glow');
+      if (!glow) return;
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        glow.style.left = (e.clientX - r.left) + 'px';
+        glow.style.top = (e.clientY - r.top) + 'px';
+      });
+    });
+  }
+
+  /* ---------- ЧАСТИЦЫ ---------- */
+  (function () {
+    var cv = document.getElementById('particles');
+    if (!cv || mobile) { if (cv) cv.style.display = 'none'; return; }
+
+    var ctx = cv.getContext('2d');
+    var w = 0, h = 0, dpr = 1, bits = [];
+    var mx = -9999, my = -9999;
+    var rafId = null, running = true;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = cv.clientWidth || window.innerWidth;
+      h = cv.clientHeight || window.innerHeight;
+      cv.width = Math.floor(w * dpr);
+      cv.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(70, Math.round((w * h) / 26000));
+      bits = [];
+      for (var i = 0; i < count; i++) {
+        bits.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.35,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.16,
+          a: Math.random() * 0.5 + 0.12
+        });
+      }
+    }
+
+    window.particlesResize = resize;
+    window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+
+    function draw() {
+      rafId = requestAnimationFrame(draw);
+      if (!running) return;
+
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < bits.length; i++) {
+        var b = bits[i];
+        b.x += b.vx; b.y += b.vy;
+
+        var dx = b.x - mx, dy = b.y - my;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < 16000) {
+          var f = (1 - d2 / 16000) * 0.5;
+          b.x += dx * 0.004 * f;
+          b.y += dy * 0.004 * f;
+        }
+
+        if (b.x < -20) b.x = w + 20;
+        if (b.x > w + 20) b.x = -20;
+        if (b.y < -20) b.y = h + 20;
+        if (b.y > h + 20) b.y = -20;
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(201,162,39,' + b.a + ')';
+        ctx.fill();
+      }
+
+      for (var m = 0; m < bits.length; m++) {
+        for (var n = m + 1; n < bits.length; n++) {
+          var a = bits[m], c = bits[n];
+          var ax = a.x - c.x, ay = a.y - c.y;
+          var dist = ax * ax + ay * ay;
+          if (dist < 9000) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(c.x, c.y);
+            ctx.strokeStyle = 'rgba(201,162,39,' + ((1 - dist / 9000) * 0.07).toFixed(3) + ')';
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      running = !document.hidden;
+      if (!running && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      else if (running && !rafId) draw();
+    });
+
+    resize();
+    draw();
+  })();
+
+  /* ---------- WEBGL ---------- */
+  (function () {
+    var cv = document.getElementById('webgl');
+    if (!cv || mobile) { if (cv) cv.style.display = 'none'; return; }
+
+    var gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
+    if (!gl) { cv.style.display = 'none'; return; }
+
+    var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+
+    var fs = [
+      'precision mediump float;',
+      'uniform vec2 u_res;',
+      'uniform float u_t;',
+      'uniform vec2 u_m;',
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res.xy;',
+      '  vec2 c = uv - 0.5;',
+      '  c.x *= u_res.x / u_res.y;',
+      '  float d = length(c);',
+      '  float w1 = sin(d * 7.0 - u_t * 0.55) * 0.5 + 0.5;',
+      '  float w2 = sin(atan(c.y, c.x) * 3.0 + u_t * 0.3) * 0.5 + 0.5;',
+      '  float m = 1.0 - smoothstep(0.0, 0.85, d);',
+      '  float glow = pow(m, 3.0) * (0.55 + 0.45 * w1 * w2);',
+      '  vec2 md = uv - u_m; md.x *= u_res.x / u_res.y;',
+      '  float mg = pow(1.0 - smoothstep(0.0, 0.42, length(md)), 3.0) * 0.5;',
+      '  float a = glow * 0.16 + mg * 0.18;',
+      '  vec3 col = vec3(0.788, 0.635, 0.153) * (a * 1.9);',
+      '  gl_FragColor = vec4(col, a);',
+      '}'
+    ].join('');
+
+    function sh(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+
+    var prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.style.display = 'none'; return; }
+    gl.useProgram(prog);
+
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+      -1, -1, 1, -1, -1, 1,
+      -1, 1, 1, -1, 1, 1
+    ]), gl.STATIC_DRAW);
+
+    var loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    var uRes = gl.getUniformLocation(prog, 'u_res');
+    var uT = gl.getUniformLocation(prog, 'u_t');
+    var uM = gl.getUniformLocation(prog, 'u_m');
+
+    var MW = 0.5, MH = 0.5, TM = 0.5, TH = 0.5;
+    var t0 = performance.now();
+    var paused = false;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      cv.width = Math.floor((cv.clientWidth || window.innerWidth) * dpr);
+      cv.height = Math.floor((cv.clientHeight || window.innerHeight) * dpr);
+      gl.viewport(0, 0, cv.width, cv.height);
+    }
+
+    window.addEventListener('mousemove', function (e) {
+      TM = e.clientX / window.innerWidth;
+      TH = 1 - e.clientY / window.innerHeight;
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (paused) return;
+      MW += (TM - MW) * 0.06;
+      MH += (TH - MH) * 0.06;
+      gl.uniform2f(uRes, cv.width, cv.height);
+      gl.uniform1f(uT, (now - t0) / 1000);
+      gl.uniform2f(uM, MW, MH);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(frame);
+  })();
+
+})();
+</script>
+<script>
+(function(){
+  var d = document.getElementById('more-cases');
+  if (!d) return;
+  d.addEventListener('toggle', function(){
+    if (!d.open) return;
+    d.querySelectorAll('.rise').forEach(function(el){ el.classList.add('rise-in'); });
+  });
+})();
+</script>
+</body>
+</html>
+
